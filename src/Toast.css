@@ -1,0 +1,56 @@
+/* Container chứa toast (nằm góc trên phải) */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+/* Bản thân cái thông báo */
+.toast {
+    background-color: #333;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 250px;
+
+    /* Animation trượt vào */
+    animation: slideIn 0.5s ease forwards;
+}
+
+/* Các loại màu sắc khác nhau */
+.toast.success {
+    border-left: 5px solid #2ecc71;
+}
+
+.toast.error {
+    border-left: 5px solid #e74c3c;
+}
+
+.toast.info {
+    border-left: 5px solid #3498db;
+}
+
+/* Định nghĩa chuyển động */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+    }
+}

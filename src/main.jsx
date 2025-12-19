@@ -2,12 +2,18 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import './index.css'
-import { BrowserRouter } from 'react-router-dom' // Import cái này
+import { BrowserRouter } from 'react-router-dom'
+import { CartProvider } from './context/CartContext' // 1. Import vào
+import { ToastProvider } from './context/ToastContext'; // Import mới
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter> {/* Bọc App lại */}
-      <App />
+    <BrowserRouter>
+      <ToastProvider> {/* Bọc ToastProvider ngoài cùng hoặc trong Router đều được */}
+        <CartProvider>
+          <App />
+        </CartProvider>
+      </ToastProvider>
     </BrowserRouter>
   </React.StrictMode>,
 )

@@ -3,7 +3,6 @@ import ProductForm from '../components/ProductForm'; // Chú ý đường dẫn 
 import MainContent from '../components/MainContent';
 
 function HomePage() {
-  // --- Bê nguyên Logic từ App.jsx hôm qua sang đây ---
   const [productList, setProductList] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -11,14 +10,20 @@ function HomePage() {
     const fetchProducts = async () => {
       try {
         setIsLoading(true);
-        const response = await fetch('https://jsonplaceholder.typicode.com/photos?_limit=12');
+        // 1. Gọi API xịn (Lấy 12 sản phẩm đầu tiên)
+        const response = await fetch('https://dummyjson.com/products?limit=12');
         const data = await response.json();
-        const formattedData = data.map(item => ({
+
+        // 2. Mapping lại dữ liệu (Quan trọng)
+        // DummyJSON trả về một object có chứa mảng "products"
+        const formattedData = data.products.map(item => ({
           id: item.id,
-          name: item.title.substring(0, 20) + "...",
-          price: (item.id * 1000000).toLocaleString() + " VNĐ",
-          img: item.thumbnailUrl
+          name: item.title, // Tên sản phẩm
+          // Giá USD đổi sang VND nhìn cho uy tín (x25000)
+          price: (item.price * 25000).toLocaleString() + " VNĐ",
+          img: item.thumbnail // Ảnh thật sản phẩm
         }));
+
         setProductList(formattedData);
       } catch (error) {
         console.log("Lỗi:", error);
